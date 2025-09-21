@@ -1,0 +1,254 @@
+/* Post.css */
+.post {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e1e5e9;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* PC에서 화면이 넓을 때 중앙 정렬 */
+@media (min-width: 768px) {
+  .post {
+    max-width: 500px;
+  }
+}
+
+.post:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.post-header {
+  padding: 25px 25px 15px 25px;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.post-title {
+  margin: 0 0 10px 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #2c3e50;
+  line-height: 1.4;
+}
+
+.post-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #7f8c8d;
+}
+
+.post-author-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.author-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid #e1e5e9;
+}
+
+.post-author {
+  font-weight: 500;
+}
+
+.post-date {
+  font-weight: 400;
+}
+
+.post-content {
+  padding: 20px 25px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #34495e;
+}
+
+.post-content p {
+  margin: 0;
+}
+
+.post-images {
+  margin: 0 0 20px 0;
+}
+
+.post-actions {
+  padding: 0 25px 20px 25px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.comment-toggle-btn {
+  background: #f8f9fa;
+  border: 1px solid #e1e5e9;
+  color: #667eea;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.comment-toggle-btn:hover {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.admin-delete-btn {
+  background: #e74c3c;
+  border: 1px solid #c0392b;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(231, 76, 60, 0.3);
+}
+
+.admin-delete-btn:hover:not(:disabled) {
+  background: #c0392b;
+  border-color: #a93226;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(231, 76, 60, 0.4);
+}
+
+.admin-delete-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 삭제 확인 모달 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.modal-content h3 {
+  margin: 0 0 15px 0;
+  color: #e74c3c;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.modal-content p {
+  margin: 0 0 10px 0;
+  color: #34495e;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.warning-text {
+  color: #e74c3c !important;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.cancel-btn {
+  background: #f8f9fa;
+  border: 1px solid #e1e5e9;
+  color: #34495e;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background: #e9ecef;
+  border-color: #dee2e6;
+}
+
+.confirm-delete-btn {
+  background: #e74c3c;
+  border: 1px solid #c0392b;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.confirm-delete-btn:hover:not(:disabled) {
+  background: #c0392b;
+  border-color: #a93226;
+  transform: translateY(-1px);
+}
+
+.cancel-btn:disabled,
+.confirm-delete-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .post-header {
+    padding: 20px 20px 15px 20px;
+  }
+  
+  .post-title {
+    font-size: 1.2rem;
+  }
+  
+  .post-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  
+  .post-content {
+    padding: 15px 20px;
+    font-size: 0.95rem;
+  }
+  
+  .post-actions {
+    padding: 0 20px 15px 20px;
+  }
+  
+  .comment-toggle-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+}

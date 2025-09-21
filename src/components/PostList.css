@@ -1,0 +1,59 @@
+/* PostList.css */
+.post-list h2 {
+  margin: 0 0 25px 0;
+  color: #2c3e50;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 25px;
+}
+
+/* PC에서 화면이 넓을 때 중앙 정렬 */
+@media (min-width: 768px) {
+  .post-list {
+    max-width: 1000px;
+  }
+  
+  .posts-grid {
+    justify-items: center;
+  }
+}
+
+.no-posts {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f8f9fa;
+  border-radius: 15px;
+  border: 2px dashed #bdc3c7;
+}
+
+.no-posts p {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #7f8c8d;
+  font-weight: 500;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .posts-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .post-list h2 {
+    font-size: 1.5rem;
+  }
+  
+  .no-posts {
+    padding: 40px 15px;
+  }
+  
+  .no-posts p {
+    font-size: 1rem;
+  }
+}
